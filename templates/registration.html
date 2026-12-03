@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>EVENT<br>REGISTRATION</h1>
+
+        <p>
+            Join us for an exciting event filled with
+            learning, creativity and new opportunities.
+        </p>
+
+        <div class="event-info">
+            <h3>Upcoming Event</h3>
+            <p>Technology Fest 2026</p>
+            <p>Saveetha Engineering College</p>
+        </div>
+    </div>
+
+    <div class="right">
+
+        <h2>Register Now</h2>
+        <p class="subtitle">Fill in your details to participate</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            {{ form.name }}
+
+            <label>Email Address</label>
+            {{ form.email }}
+
+            <label>Phone Number</label>
+            {{ form.phone }}
+
+            <label>Department</label>
+            {{ form.department }}
+
+            <label>Event Name</label>
+            {{ form.event_name }}
+
+            <button type="submit">Register Now</button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
